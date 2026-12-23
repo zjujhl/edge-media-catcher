@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "媒体流捕获器",
+  "version": "1.2.0",
+  "description": "实时识别网页中的音频、视频和流媒体清单，并提供一键下载。",
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "downloads",
+    "offscreen",
+    "storage",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "媒体流捕获器",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

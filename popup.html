@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>媒体流捕获器</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <span class="pulse" aria-hidden="true"></span>
+          <h1>媒体流捕获器</h1>
+        </div>
+        <p id="statusText">正在监听当前页面</p>
+      </div>
+      <button id="clearButton" class="icon-button" type="button" title="清空当前页面记录" aria-label="清空当前页面记录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="监控摘要">
+        <div><strong id="mediaCount">0</strong><span>个媒体资源</span></div>
+        <div class="divider"></div>
+        <div><strong id="segmentCount">0</strong><span>个流媒体分片</span></div>
+      </section>
+
+      <nav class="filters" aria-label="资源筛选">
+        <button class="filter active" data-filter="all" type="button">全部</button>
+        <button class="filter" data-filter="video" type="button">视频</button>
+        <button class="filter" data-filter="audio" type="button">音频</button>
+        <button class="filter" data-filter="manifest" type="button">流媒体</button>
+      </nav>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+        <input id="searchInput" type="search" placeholder="搜索文件名或域名" autocomplete="off">
+      </div>
+
+      <section id="emptyState" class="empty-state">
+        <div class="radar" aria-hidden="true"><span></span></div>
+        <h2>等待媒体数据</h2>
+        <p>播放页面中的音频或视频，识别到的资源会实时出现在这里。</p>
+      </section>
+
+      <section id="mediaList" class="media-list" aria-live="polite"></section>
+    </main>
+
+    <dialog id="audioNameDialog" class="name-dialog" aria-labelledby="audioDialogTitle">
+      <form id="audioNameForm" novalidate>
+        <h2 id="audioDialogTitle">设置音频文件名</h2>
+        <p>输入文件名，下载后将以 <span class="audio-suffix">.mp3</span> 结尾。</p>
+        <label for="audioNameInput">文件名（不含扩展名）</label>
+        <div class="name-field">
+          <input id="audioNameInput" type="text" maxlength="180" autocomplete="off" required>
+          <span class="audio-suffix">.mp3</span>
+        </div>
+        <p id="audioNameError" class="name-error" role="alert" hidden>请输入文件名</p>
+        <p class="format-note">音频会保持原始格式，不会转换编码。</p>
+        <div class="dialog-actions">
+          <button id="audioCancelButton" class="cancel-button" type="button">取消</button>
+          <button class="confirm-button" type="submit">开始下载</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="mediaItemTemplate">
+      <article class="media-card">
+        <div class="kind-icon" aria-hidden="true"></div>
+        <div class="media-info">
+          <div class="name-row">
+            <h2 class="filename"></h2>
+            <span class="kind-pill"></span>
+          </div>
+          <p class="meta"></p>
+          <p class="host"></p>
+          <p class="download-status" hidden></p>
+        </div>
+        <div class="actions">
+          <button class="copy-button" type="button" title="复制链接" aria-label="复制链接">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+          </button>
+          <button class="download-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"></path></svg>
+            下载
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="media-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
