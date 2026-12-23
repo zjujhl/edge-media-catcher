@@ -16,13 +16,15 @@
 
 ## 在 Edge 中安装
 
-1. 打开 `edge://extensions/`。
-2. 打开左侧或页面中的“开发人员模式”。
-3. 点击“加载解压缩的扩展”。
-4. 选择本项目文件夹 `edge-media-catcher`。
+1. [下载 ZIP 压缩包](https://github.com/zjujhl/edge-media-catcher/archive/refs/heads/main.zip)，或在仓库页面点击“Code” → “Download ZIP”。
+2. 解压到一个固定的位置。安装后不要移动或删除这个文件夹，否则扩展会失效。
+3. 在 Edge 地址栏打开 `edge://extensions/`，打开“开发人员模式”。
+4. 点击“加载解压缩的扩展”，选择直接包含 `manifest.json` 的文件夹（通常叫 `edge-media-catcher-main`）。
 5. 将扩展固定到工具栏。打开普通 HTTP/HTTPS 页面并播放媒体，再点击扩展图标。
 
 安装或重新加载扩展之后，请刷新已经打开的目标网页。
+
+更新：扩展不会自动更新。下载新的压缩包，覆盖原文件夹里的文件，再到 `edge://extensions/` 点击“重新加载”。
 
 ## 使用提示
 
@@ -64,3 +66,7 @@ node --check offscreen.js
 node --check popup.js
 node tests/media-utils.test.js
 ```
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)，可自由使用、修改和分发，但需保留版权声明。
